@@ -1,6 +1,8 @@
 export type FloorProvider =
   | "openclaw"
   | "hermes"
+  | "claude"
+  | "codex"
   | "paperclip"
   | "custom"
   | "demo"

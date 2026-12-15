@@ -70,6 +70,14 @@ export const GatewayConnectScreen = ({
   const useDemoPreset = () => {
     onAdapterTypeChange("demo");
   };
+  const useClaudeCodePreset = () => {
+    onAdapterTypeChange("claude");
+  };
+
+  const useCodexPreset = () => {
+    onAdapterTypeChange("codex");
+  };
+
   const useHermesPreset = () => {
     onAdapterTypeChange("hermes");
   };
@@ -285,6 +293,20 @@ export const GatewayConnectScreen = ({
               onClick={useHermesPreset}
             >
               Hermes backend
+            </button>
+            <button
+              type="button"
+              className="ui-btn-secondary px-3 py-1.5 text-[11px] font-semibold tracking-[0.05em]"
+              onClick={useClaudeCodePreset}
+            >
+              Claude Code backend
+            </button>
+            <button
+              type="button"
+              className="ui-btn-secondary px-3 py-1.5 text-[11px] font-semibold tracking-[0.05em]"
+              onClick={useCodexPreset}
+            >
+              Codex backend
             </button>
             <button
               type="button"

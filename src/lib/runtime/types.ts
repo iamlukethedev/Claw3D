@@ -32,6 +32,8 @@ export type RuntimeCapability =
 export type RuntimeProviderId =
   | "openclaw"
   | "hermes"
+  | "claude"
+  | "codex"
   | "demo"
   | "local"
   | "claw3d"

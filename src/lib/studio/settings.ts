@@ -34,6 +34,8 @@ export type StudioGatewaySettings = {
 export type StudioGatewayAdapterType =
   | "openclaw"
   | "hermes"
+  | "claude"
+  | "codex"
   | "demo"
   | "local"
   | "claw3d"
@@ -41,6 +43,8 @@ export type StudioGatewayAdapterType =
 export const STUDIO_GATEWAY_ADAPTER_TYPES = [
   "openclaw",
   "hermes",
+  "claude",
+  "codex",
   "demo",
   "local",
   "claw3d",
@@ -814,6 +818,8 @@ const normalizeGatewayProfiles = (
   for (const adapterType of [
     "openclaw",
     "hermes",
+    "claude",
+    "codex",
     "demo",
     "local",
     "claw3d",
@@ -881,6 +887,8 @@ const mergeGatewayProfiles = (
   for (const adapterType of [
     "openclaw",
     "hermes",
+    "claude",
+    "codex",
     "demo",
     "local",
     "claw3d",
@@ -938,6 +946,8 @@ const normalizeGatewayAdapterType = (
   if (
     adapterType === "demo" ||
     adapterType === "hermes" ||
+    adapterType === "claude" ||
+    adapterType === "codex" ||
     adapterType === "openclaw" ||
     adapterType === "local" ||
     adapterType === "claw3d" ||
@@ -977,6 +987,10 @@ export const resolveDefaultStudioGatewayProfile = (
     case "hermes":
     case "demo":
       return { url: DEFAULT_LOCAL_ADAPTER_GATEWAY_URL, token: "" };
+    case "claude":
+      return { url: "ws://localhost:18790", token: "" };
+    case "codex":
+      return { url: "ws://localhost:18791", token: "" };
     case "openclaw":
     default:
       return { url: DEFAULT_OPENCLAW_GATEWAY_URL, token: "" };

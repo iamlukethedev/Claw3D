@@ -37,6 +37,10 @@ export const createRuntimeProvider = (
       return new DemoRuntimeProvider(client);
     case "hermes":
       return new HermesRuntimeProvider(client);
+    case "claude":
+    case "codex":
+      // The CLI adapters speak the same gateway protocol as OpenClaw, so the same provider drives them.
+      return new OpenClawRuntimeProvider(client);
     case "openclaw":
     default:
       return new OpenClawRuntimeProvider(client);
